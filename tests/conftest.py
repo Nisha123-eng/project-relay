@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import os
 
+
 # The test suite must never touch the demo database or Ollama. Set these before
 # importing any application module so Settings and the engine factories see them.
 # RELAY_PG_PORT lets this machine avoid a host port that another database already uses.
