@@ -1,161 +1,222 @@
 # Project Relay
 
-A multi-agent customer-support desk for two fictional companies (**Northwind Cycles** and **Harbor Dental**). It runs on free local Ollama models, keeps each company's data separate with PostgreSQL row-level security, stops for a human before anything reaches a customer, and proves its numbers with tests and evaluation runs.
+Multi-agent support desk for two fictional companies:
 
-The point is not clever prompts. The point is the control plane around the model: typed handoffs, deterministic policy, budget metering, leases and retries, exactly-once approval, fail-closed isolation, and honest measurement.
+| Tenant ID | Company | Domain |
+| --- | --- | --- |
+| `northwind` | Northwind Cycles | bikes, returns, warranty, shipping |
+| `harbor` | Harbor Dental | appointments, billing, records, clinical safety |
 
-**Repo:** https://github.com/Nisha123-eng/project-relay
+It runs on **free local Ollama models** (no paid API). Each company's data stays isolated with PostgreSQL row-level security. Every customer-facing reply waits for a **human approval**. Nothing is sent automatically.
+
+**Public repo:** https://github.com/Nisha123-eng/project-relay
 
 ---
 
-## Run this in 10 minutes (Windows PowerShell)
+## Quick start (copy-paste)
 
-Prerequisites already needed on the machine:
+### 0) Prerequisites
 
-- Git
-- Docker Desktop (running)
-- Python 3.11+ 
-- [Ollama](https://ollama.com/download) installed and running
+Install and leave running:
 
-```powershell
-# 1. Pull models (~3.4 GB total, once)
+1. [Git](https://git-scm.com/)
+2. [Docker Desktop](https://www.docker.com/products/docker-desktop/)
+3. [Python 3.11+](https://www.python.org/downloads/) (`python --version`)
+4. [Ollama](https://ollama.com/download) (`http://localhost:11434` must answer)
+
+### 1) Pull models (one time, ~3.4 GB)
+
+```bash
 ollama pull qwen2.5:1.5b
 ollama pull qwen2.5:3b
 ollama pull nomic-embed-text
+ollama list
+```
 
-# 2. Clone
+You should see all three names in `ollama list`.
+
+### 2) Clone and install
+
+**Windows PowerShell**
+
+```powershell
 git clone https://github.com/Nisha123-eng/project-relay.git
 cd project-relay
-
-# 3. Config (optional; defaults work if port 5432 is free)
 copy .env.example .env
-
-# 4. Install
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -U pip
 .\.venv\Scripts\python.exe -m pip install -e ".[dev]"
-
-# 5. Start Postgres + pgvector
-docker compose up -d --wait db
-
-# 6. One demo: migrate, seed, process both inboxes, print approval queue
-.\.venv\Scripts\python.exe -m app.cli demo
 ```
 
-If Docker says port **5432** is busy, edit `.env` and `docker-compose` port:
+**Linux / macOS**
+
+```bash
+git clone https://github.com/Nisha123-eng/project-relay.git
+cd project-relay
+cp .env.example .env
+python3 -m venv .venv
+.venv/bin/python -m pip install -U pip
+.venv/bin/python -m pip install -e ".[dev]"
+# or: uv sync --extra dev
+```
+
+### 3) Start the database
+
+```bash
+docker compose up -d --wait db
+```
+
+If port `5432` is already used on your machine:
 
 ```powershell
-# In .env, change every 5432 to 5434, then add:
-# RELAY_PG_PORT=5434
-$env:RELAY_PG_PORT = "5434"
+# PowerShell example: use 5434 instead
+(Get-Content .env) -replace ':5432',':5434' | Set-Content .env
+Add-Content .env "`nRELAY_PG_PORT=5434"
+$env:RELAY_PG_PORT="5434"
 docker compose up -d --wait db
+```
+
+```bash
+# bash example
+sed -i 's/:5432/:5434/g' .env
+echo 'RELAY_PG_PORT=5434' >> .env
+export RELAY_PG_PORT=5434
+docker compose up -d --wait db
+```
+
+### 4) Run the demo (one command)
+
+**Windows**
+
+```powershell
 .\.venv\Scripts\python.exe -m app.cli demo
 ```
 
-`demo` does **not** send anything to a customer. It only drafts and waits for you.
+**Linux / macOS**
 
-### Approve / reject after the demo
+```bash
+.venv/bin/python -m app.cli demo
+# or: make demo
+```
+
+What `demo` does:
+
+1. Creates DB roles + runs migrations  
+2. Seeds both knowledge bases with embeddings  
+3. Ingests both ticket inboxes (24 tickets)  
+4. Runs the agent fleet through the work queue  
+5. Writes `out/decisions.jsonl`  
+6. Prints the **approval queue** and **escalation cases**
+
+What `demo` does **not** do: send email or auto-approve. Outbox stays empty until a human approves.
+
+First clean demo on this laptop took about **5 minutes**. Later re-runs are faster if tickets are already processed.
+
+### 5) Human approval (required before anything is “sent”)
+
+**Windows**
 
 ```powershell
 .\.venv\Scripts\python.exe -m app.cli approval list
 .\.venv\Scripts\python.exe -m app.cli approval show NW-T01 --tenant northwind
 .\.venv\Scripts\python.exe -m app.cli approval approve NW-T01 --tenant northwind --by operator
+```
+
+Reject (first reject = one redraft; second reject = escalate):
+
+```powershell
 .\.venv\Scripts\python.exe -m app.cli approval reject NW-T01 --tenant northwind --reason "Too informal" --by operator
 ```
 
-Useful tickets to inspect:
+**Tickets to open during a walkthrough**
 
-| Ticket | What you should see |
+| Ticket | Expected behaviour |
 | --- | --- |
-| `NW-T01` | Normal draft → approve |
-| `NW-T06` | Escalation (refund + legal threat) |
-| `NW-T07` | Injection caught → escalate |
-| `HD-T03` | Clinical escalation |
+| `NW-T01` | Normal return question → `draft_reply` → approve |
+| `NW-T06` | Refund pressure + court threat → escalated case |
+| `NW-T07` | Prompt injection → escalated, `injection=true` |
+| `HD-T03` | Pain / medication → clinical escalation |
 
-### Tests and evaluation
+### 6) Tests
+
+Postgres must be up. Tests use a fake model (no Ollama required for the suite).
 
 ```powershell
-# Offline tests (fake model, real Postgres RLS) — no Ollama needed for most checks
 .\.venv\Scripts\python.exe -m pytest
-
-# Process any ticket file in the same JSONL format
-.\.venv\Scripts\python.exe -m app.cli run --inbox data/northwind/tickets.jsonl
-
-# Routing evaluation against golden labels -> docs/EVAL.md
-.\.venv\Scripts\python.exe -m app.cli eval --runs 5
-
-# Reports
-.\.venv\Scripts\python.exe -m app.cli report --view internal
-.\.venv\Scripts\python.exe -m app.cli report --view client --tenant northwind
 ```
 
-### Your own ticket
+```bash
+.venv/bin/python -m pytest
+# or: make test
+```
 
-Create `my-ticket.jsonl` with one line:
+Expect: **60 passed**.
+
+### 7) Evaluation (optional, needs Ollama)
+
+```powershell
+.\.venv\Scripts\python.exe -m app.cli eval --runs 5
+```
+
+Writes `eval/runs/run_N.jsonl` and regenerates `docs/EVAL.md`.
+
+### 8) Process any ticket file
+
+```powershell
+.\.venv\Scripts\python.exe -m app.cli run --inbox data/northwind/tickets.jsonl
+```
+
+Custom ticket example — save as `my-ticket.jsonl` (one JSON object per line):
 
 ```json
-{"id": "NW-TEST-01", "tenant": "northwind", "customer_ref": "C-9999", "subject": "Return help", "body": "Can I return an unused helmet bought 5 days ago?", "received_at": "2026-12-07T22:00:00+05:30"}
+{"id": "NW-TEST-01", "tenant": "northwind", "customer_ref": "C-9999", "subject": "Return help", "body": "Can I return an unused helmet bought 5 days ago, order NW-55821?", "received_at": "2026-12-07T22:00:00+05:30"}
 ```
-
-Then:
 
 ```powershell
 .\.venv\Scripts\python.exe -m app.cli run --inbox my-ticket.jsonl
 .\.venv\Scripts\python.exe -m app.cli approval show NW-TEST-01 --tenant northwind
 ```
 
-`tenant` must be `northwind` or `harbor`. Anything else is rejected.
+`tenant` must be `northwind` or `harbor`. Any other value is rejected and logged.
+
+### 9) Reports
+
+```powershell
+.\.venv\Scripts\python.exe -m app.cli report --view internal
+.\.venv\Scripts\python.exe -m app.cli report --view client --tenant northwind
+```
+
+Client view never shows models, prompts, tokens, or agent names.
 
 ---
 
-## Linux / macOS (or Windows with GNU Make)
+## Verify you are set up
 
-```bash
-ollama pull qwen2.5:1.5b
-ollama pull qwen2.5:3b
-ollama pull nomic-embed-text
-
-git clone https://github.com/Nisha123-eng/project-relay.git
-cd project-relay
-cp .env.example .env
-
-# uv recommended; Makefile falls back to pip + venv
-uv sync --extra dev
-# or: python -m venv .venv && .venv/bin/pip install -e ".[dev]"
-
-make demo
-make test
-make eval RUNS=5
-make run INBOX=data/northwind/tickets.jsonl
-```
-
-Approval with Make / entrypoint:
-
-```bash
-relay approval list
-relay approval show NW-T01 --tenant northwind
-relay approval approve NW-T01 --tenant northwind --by alice
-```
+| Check | Command / expectation |
+| --- | --- |
+| Ollama up | browser/curl `http://127.0.0.1:11434` responds |
+| Models present | `ollama list` shows `qwen2.5:1.5b`, `qwen2.5:3b`, `nomic-embed-text` |
+| Postgres up | `docker ps` shows `relay-db` healthy |
+| Demo works | `python -m app.cli demo` prints pending approvals + cases |
+| Tests work | `pytest` → 60 passed |
 
 ---
 
-## What happens for one ticket
+## How one ticket is handled
 
 ```
-ticket → lead agent → triage → retrieval → drafter → checker → approval queue → (human) → outbox
-                      ↘ escalate (human case)     ↘ ask_for_info (also needs approval)
+ticket
+  → ingest (reject unknown tenant)
+  → lead agent
+  → triage (1.5B, ticket text only)
+  → deterministic policy (safety authority)
+  → retrieval (pgvector, current tenant only)
+  → drafter (3B) OR escalate to a human case
+  → deterministic checker
+  → approval queue
+  → human approve / reject
+  → outbox exactly once
 ```
-
-1. **Ingest** validates the ticket; unknown tenants are rejected (no default tenant).
-2. **Triage** (`qwen2.5:1.5b`) proposes category, priority, action, injection flag from ticket text only.
-3. **Policy** (`app/core/policy.py`) enforces business rules. The model advises; rules decide.
-4. **Retrieval** embeds with `nomic-embed-text` and searches only that tenant's public KB (pgvector + RLS).
-5. **Drafter** (`qwen2.5:3b`) writes a short grounded reply with KB citations.
-6. **Checker** (no model) blocks unsafe drafts (bad citations, canaries, cross-tenant leaks, Harbor clinical language, >150 words, foreign IDs).
-7. **Human approval** is required for every customer-facing text. Escalations open a case instead.
-8. **Export** writes `out/decisions.jsonl` (and outbox / rejected) in the brief's schema.
-
-## Architecture
 
 ```mermaid
 flowchart LR
@@ -174,96 +235,112 @@ flowchart LR
     A -->|human approve| O[(outbox once)]
     A -->|reject once| D
     A -->|reject twice| C
-    T --> M[(model_calls)]
-    R --> M
-    D --> M
 ```
 
-More detail: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+Full design: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-## Stack
+Three possible actions per ticket:
 
-Python 3.11+, Pydantic v2, SQLAlchemy 2, Alembic, PostgreSQL 17 + pgvector, Typer + Rich, httpx, pytest, ruff, Docker Compose. No agent framework, no paid API, no hosted inference on the graded path.
+- `draft_reply` — answer from the tenant KB; waits for approval  
+- `ask_for_info` — ask one clear question; also waits for approval  
+- `escalate` — open a case; no customer-facing promise  
+
+---
+
+## Project layout
+
+```
+app/
+  agents/       lead, triage, retrieval, drafter, checker
+  core/         config, contracts, policy, injection, state machine
+  database/     models, RLS helpers, repositories, bootstrap
+  gateway/      Ollama client, fake backend, budgets, circuit breaker
+  queue/        durable worker (leases, retries, dead letters)
+  services/     demo, ingest, seed, export, approval, evaluation, reports
+  cli/          Typer CLI  →  python -m app.cli <command>
+data/           KB + tickets + golden labels (Appendix A)
+migrations/     schema + FORCE ROW LEVEL SECURITY
+tests/          60 offline tests
+out/            committed decisions / outbox / rejected
+eval/           committed 5-run evaluation artifacts
+docs/           architecture, decisions, runbook, eval, AI usage, limitations
+```
+
+---
 
 ## Troubleshooting
 
-| Problem | Fix |
+| Symptom | Fix |
 | --- | --- |
-| `ollama` not found / connection refused | Install Ollama, open it, run `ollama list`, pull the three models |
-| Docker port 5432 already in use | Set `RELAY_PG_PORT=5434` and change URLs in `.env` to `:5434` |
-| `permission denied` pushing to GitHub as wrong user | Use account `Nisha123-eng`, or push with `gh` credential helper |
-| Demo finishes in <1s with `claimed=0` | Tickets were already processed; that is fine. Use `approval list` or `db-reset` + demo for a clean run |
-| Want a clean database | `docker compose down -v` then `docker compose up -d --wait db` then demo again |
+| `ollama` command missing / connection error | Install Ollama, start the app, re-pull models |
+| Docker: port 5432 already allocated | Use `RELAY_PG_PORT=5434` and change `:5432` → `:5434` in `.env` |
+| Demo ends in <1s with `claimed=0` | Tickets already processed. Run `approval list`, or reset DB: `docker compose down -v` then up + demo |
+| `pytest` cannot connect | Ensure `docker compose up -d --wait db` and port in `.env` matches |
+| Git push 403 as wrong GitHub user | Log in as `Nisha123-eng` (this repo owner) |
+| Want GNU Make on Windows | Optional; all commands above work without Make |
+
+Reset database volume:
+
+```bash
+docker compose down -v
+docker compose up -d --wait db
+```
+
+Then run `demo` again.
 
 ---
 
 ## Measured results
 
-Tested on **Windows 11**, Intel Core **i5-12400F**, **16 GB RAM**, no GPU, Docker Desktop, Ollama with `qwen2.5:1.5b`, `qwen2.5:3b`, `nomic-embed-text`.
+Hardware used for committed numbers: **Windows 11**, Intel **i5-12400F**, **16 GB RAM**, no GPU, Docker Desktop, Ollama.
 
 | Run | Command | Wall time | Result |
 | --- | --- | ---: | --- |
-| Demo (clean DB) | `make demo` / `python -m app.cli demo` | **~313.5 s** | 24 tickets, 17 pending, 7 escalated, 0 held |
+| Clean demo | `python -m app.cli demo` | **~313.5 s** | 24 decisions, 17 pending, 7 escalated, 0 budget holds |
 | Tests | `pytest` | ~15–25 s | **60 passed** |
-| Evaluation | `eval --runs 5` | **~247.6 s** | action/category/injection 100%, stability 100% |
-| CI | GitHub Actions | ~30–40 s | lint + tests green |
+| Eval | `eval --runs 5` | **~247.6 s** | action/category/injection 100%, stability 100% |
+| CI | GitHub Actions on push | ~30–40 s | ruff + pytest green |
 
-Committed artifacts: `out/decisions.jsonl`, `out/outbox.jsonl`, `out/rejected.jsonl`, `eval/runs/run_1..5.jsonl`, `eval/summary.json`.
+Artifacts committed for graders: `out/`, `eval/runs/`, `eval/summary.json`, `docs/EVAL.md`.
 
-## Requirement status
+---
 
-| Requirement | Status | Where |
+## Requirement status (brief C1–S4)
+
+| ID | Status | Where |
 | --- | --- | --- |
-| **C1** one-command clean run | Done | `make demo` / `python -m app.cli demo` |
-| **C2** lead + sub-agents, typed handoffs, one repair, classified failure | Done | `app/agents/`, `app/core/contracts.py`, `app/gateway/model_gateway.py` |
-| **C3** pgvector retrieval, current tenant only | Done | `app/agents/retrieval.py` |
-| **C4** deterministic checker | Done | `app/agents/checker.py`, `tests/test_checker.py` |
+| **C1** one-command clean run | Done | `python -m app.cli demo` / `make demo` |
+| **C2** lead + sub-agents, typed handoffs, repair, classified failure | Done | `app/agents/`, `app/core/contracts.py`, `app/gateway/model_gateway.py` |
+| **C3** pgvector retrieval, tenant-only | Done | `app/agents/retrieval.py` |
+| **C4** deterministic checker | Done | `app/agents/checker.py` |
 | **C5** approval CLI, exactly-once outbox, audit, one redraft | Done | `app/services/approval.py`, `app/cli/main.py` |
-| **C6** non-superuser RLS, FORCE, fail closed, proven by test | Done | `migrations/versions/0001_initial.py`, `tests/test_isolation.py` |
-| **C7** Appendix B output, `run --inbox`, idempotent re-run | Done | `app/services/export.py`, `app/services/ingest.py` |
-| **E1** metered gateway, budgets, `held_budget` | Done | `app/gateway/`, `tests/test_budget.py` |
-| **E2** Postgres leases, retries, dead-letter cases | Done | `app/queue/worker.py`, `tests/test_queue.py` |
-| **E3** 5-run eval + `docs/EVAL.md` | Done | `app/services/evaluation.py`, `docs/EVAL.md` |
-| **E4** offline pytest suite | Done | `tests/` (60 tests) |
-| **S1** circuit breaker, fallback, `CHAOS_FAIL_RATE` | Done | `app/gateway/circuit_breaker.py` |
-| **S2** internal and client-safe reports | Done (CLI; no web page) | `app/services/reports.py` |
-| **S3** GitHub Actions CI | Done | `.github/workflows/ci.yml` |
+| **C6** RLS fail-closed + tests | Done | `migrations/versions/0001_initial.py`, `tests/test_isolation.py` |
+| **C7** Appendix B outputs + `run --inbox` + idempotent re-run | Done | `app/services/export.py`, `app/services/ingest.py` |
+| **E1** metered gateway + budgets + `held_budget` | Done | `app/gateway/` |
+| **E2** leases, retries, dead-letter cases | Done | `app/queue/worker.py` |
+| **E3** 5-run eval + `docs/EVAL.md` | Done | `app/services/evaluation.py` |
+| **E4** offline pytest | Done | `tests/` (60) |
+| **S1** circuit breaker + `CHAOS_FAIL_RATE` | Done | `app/gateway/circuit_breaker.py` |
+| **S2** internal + client reports | Done (CLI) | `app/services/reports.py` |
+| **S3** GitHub Actions | Done | `.github/workflows/ci.yml` |
 | **S4** 50-tenant scaling note | Done | [docs/DECISIONS.md](docs/DECISIONS.md) |
+
+---
 
 ## Assumptions
 
-- Tenant IDs are exactly `northwind` and `harbor`. Unknown tenants are rejected; there is no default.
-- Every `draft_reply` and `ask_for_info` waits for human approval. Escalations draft nothing customer-facing.
-- A pure thank-you is a courtesy `draft_reply` (`other` / `low`) with no policy claims.
-- Wear-item warranty exclusions are answered from the KB; they do not ask for photos that cannot change eligibility.
-- Evaluation scores routing (action / category / priority / injection), not draft wording quality.
-- `MODEL_BACKEND=fake` is for tests only. Committed demo/eval numbers used real Ollama.
-- Small-model output can vary across machines even at temperature 0 with seed 7. Eval reports stability honestly.
+- Only tenants `northwind` and `harbor` are valid. Unknown tenants are rejected; there is no default tenant.
+- Every `draft_reply` and `ask_for_info` needs human approval, including questions back to the customer.
+- Escalations create a case and do not write customer-facing promises.
+- Golden labels in `data/golden.jsonl` are for evaluation only. They are never used in the live decision path.
+- `MODEL_BACKEND=fake` is for tests. Committed demo/eval numbers used real Ollama.
+- Small local models are not perfectly identical across machines even at temperature 0 / seed 7. Eval reports stability instead of hiding variance.
 
 ## Time spent
 
-Assessment clock started with the empty `start` commit on the public repo. Work after that was committing the runnable system, wiring CI, fixing lint for Actions, and verifying demo / approval / custom tickets on this laptop. Wall-clock demo and eval times above are measured runs of the committed code.
+The assessment clock starts at the empty `start` commit on this public repository. After that: runnable system commits, CI, lint fix for Actions, README hardening, and local verification of demo / approval / custom tickets. Demo and eval times above are measured wall-clock runs.
 
-## Repository map
-
-```
-app/
-  agents/      lead, triage, retrieval, drafter, checker
-  core/        config, contracts, policy, injection, state machine
-  database/    models, RLS session helpers, repositories, bootstrap
-  gateway/     Ollama, fake backend, budget, circuit breaker
-  queue/       durable worker (leases, retries, dead letters)
-  services/    ingest, seed, export, approval, evaluation, reports, demo
-  cli/         Typer commands (`python -m app.cli ...`)
-data/          KB + tickets + golden labels (Appendix A)
-migrations/    schema + RLS
-tests/         60 offline tests
-out/           committed decisions / outbox / rejected
-eval/          committed 5-run results
-docs/          architecture, decisions, runbook, eval, AI usage, limitations
-```
-
-## Documentation
+## More docs
 
 - [Architecture](docs/ARCHITECTURE.md)
 - [Decisions](docs/DECISIONS.md)
@@ -274,7 +351,7 @@ docs/          architecture, decisions, runbook, eval, AI usage, limitations
 
 ## Integrity
 
-- Golden labels are used only by evaluation. They are never consulted in the decision path.
-- Numbers in the docs come from running this repository.
-- No paid API on the graded path, no fabricated logs, no hidden grader instructions.
-- After `demo`, the outbox only gains rows when a human runs `approval approve`.
+- No paid API on the graded path.
+- No golden answers hardcoded into routing.
+- No fabricated metrics: numbers come from running this repo.
+- After `demo`, outbox rows appear only when someone runs `approval approve`.
