@@ -11,6 +11,8 @@ It runs on **free local Ollama models** (no paid API). Each company's data stays
 
 **Public repo:** https://github.com/Nisha123-eng/project-relay
 
+**New here?** Read [docs/UNDERSTANDING.md](docs/UNDERSTANDING.md) first — plain-language explanation with examples. Then come back here to run the project.
+
 ---
 
 ## Quick start (copy-paste)
@@ -342,6 +344,7 @@ The assessment clock starts at the empty `start` commit on this public repositor
 
 ## More docs
 
+- [Understanding (start here)](docs/UNDERSTANDING.md) — simple explanation + examples
 - [Architecture](docs/ARCHITECTURE.md)
 - [Decisions](docs/DECISIONS.md)
 - [Runbook](docs/RUNBOOK.md)
