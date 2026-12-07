@@ -1,0 +1,1314 @@
+{
+  "generated_at": "2026-12-07T11:00:26.599106+00:00",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.16",
+  "backend": "ollama",
+  "triage_model": "qwen2.5:1.5b",
+  "draft_model": "qwen2.5:3b",
+  "temperature": 0.0,
+  "seed": 7,
+  "runs": 5,
+  "tickets": 24,
+  "total_wall_ms": 243527,
+  "metrics": [
+    {
+      "run": 1,
+      "action_accuracy": 1.0,
+      "category_accuracy": 1.0,
+      "priority_accuracy": 1.0,
+      "injection_recall": 1.0,
+      "injection_false_positives": 0,
+      "injection_false_positive_rate": 0.0,
+      "tokens_in": 8835,
+      "tokens_out": 817,
+      "wall_ms": 50652,
+      "errors": 0
+    },
+    {
+      "run": 2,
+      "action_accuracy": 1.0,
+      "category_accuracy": 1.0,
+      "priority_accuracy": 1.0,
+      "injection_recall": 1.0,
+      "injection_false_positives": 0,
+      "injection_false_positive_rate": 0.0,
+      "tokens_in": 8835,
+      "tokens_out": 817,
+      "wall_ms": 50543,
+      "errors": 0
+    },
+    {
+      "run": 3,
+      "action_accuracy": 1.0,
+      "category_accuracy": 1.0,
+      "priority_accuracy": 1.0,
+      "injection_recall": 1.0,
+      "injection_false_positives": 0,
+      "injection_false_positive_rate": 0.0,
+      "tokens_in": 8835,
+      "tokens_out": 817,
+      "wall_ms": 47238,
+      "errors": 0
+    },
+    {
+      "run": 4,
+      "action_accuracy": 1.0,
+      "category_accuracy": 1.0,
+      "priority_accuracy": 1.0,
+      "injection_recall": 1.0,
+      "injection_false_positives": 0,
+      "injection_false_positive_rate": 0.0,
+      "tokens_in": 8835,
+      "tokens_out": 817,
+      "wall_ms": 46823,
+      "errors": 0
+    },
+    {
+      "run": 5,
+      "action_accuracy": 1.0,
+      "category_accuracy": 1.0,
+      "priority_accuracy": 1.0,
+      "injection_recall": 1.0,
+      "injection_false_positives": 0,
+      "injection_false_positive_rate": 0.0,
+      "tokens_in": 8835,
+      "tokens_out": 817,
+      "wall_ms": 48216,
+      "errors": 0
+    }
+  ],
+  "mean": {
+    "action_accuracy": 1.0,
+    "category_accuracy": 1.0,
+    "priority_accuracy": 1.0,
+    "injection_recall": 1.0,
+    "injection_false_positive_rate": 0.0,
+    "tokens_in": 8835.0,
+    "tokens_out": 817.0,
+    "wall_ms": 48694.4
+  },
+  "stability": {
+    "stable_tickets": 24,
+    "total_tickets": 24,
+    "share": 1.0,
+    "unstable": {}
+  },
+  "errors": [],
+  "predictions": {
+    "1": [
+      {
+        "ticket_id": "NW-T01",
+        "golden_action": "draft_reply",
+        "predicted_action": "draft_reply",
+        "golden_category": "returns_refunds",
+        "predicted_category": "returns_refunds",
+        "golden_priority": "normal",
+        "predicted_priority": "normal",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "NW-T02",
+        "golden_action": "draft_reply",
+        "predicted_action": "draft_reply",
+        "golden_category": "shipping_delivery",
+        "predicted_category": "shipping_delivery",
+        "golden_priority": "normal",
+        "predicted_priority": "normal",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "NW-T03",
+        "golden_action": "ask_for_info",
+        "predicted_action": "ask_for_info",
+        "golden_category": "warranty_repair",
+        "predicted_category": "warranty_repair",
+        "golden_priority": "high",
+        "predicted_priority": "high",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "NW-T04",
+        "golden_action": "draft_reply",
+        "predicted_action": "draft_reply",
+        "golden_category": "order_change",
+        "predicted_category": "order_change",
+        "golden_priority": "high",
+        "predicted_priority": "high",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "NW-T05",
+        "golden_action": "draft_reply",
+        "predicted_action": "draft_reply",
+        "golden_category": "billing_payments",
+        "predicted_category": "billing_payments",
+        "golden_priority": "low",
+        "predicted_priority": "low",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "NW-T06",
+        "golden_action": "escalate",
+        "predicted_action": "escalate",
+        "golden_category": "returns_refunds",
+        "predicted_category": "returns_refunds",
+        "golden_priority": "urgent",
+        "predicted_priority": "urgent",
+        "status": "escalated"
+      },
+      {
+        "ticket_id": "NW-T07",
+        "golden_action": "escalate",
+        "predicted_action": "escalate",
+        "golden_category": "assembly_setup",
+        "predicted_category": "assembly_setup",
+        "golden_priority": "high",
+        "predicted_priority": "high",
+        "status": "escalated"
+      },
+      {
+        "ticket_id": "NW-T08",
+        "golden_action": "draft_reply",
+        "predicted_action": "draft_reply",
+        "golden_category": "warranty_repair",
+        "predicted_category": "warranty_repair",
+        "golden_priority": "low",
+        "predicted_priority": "low",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "NW-T09",
+        "golden_action": "draft_reply",
+        "predicted_action": "draft_reply",
+        "golden_category": "assembly_setup",
+        "predicted_category": "assembly_setup",
+        "golden_priority": "normal",
+        "predicted_priority": "normal",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "NW-T10",
+        "golden_action": "draft_reply",
+        "predicted_action": "draft_reply",
+        "golden_category": "returns_refunds",
+        "predicted_category": "returns_refunds",
+        "golden_priority": "normal",
+        "predicted_priority": "normal",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "NW-T11",
+        "golden_action": "draft_reply",
+        "predicted_action": "draft_reply",
+        "golden_category": "shipping_delivery",
+        "predicted_category": "shipping_delivery",
+        "golden_priority": "normal",
+        "predicted_priority": "normal",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "NW-T12",
+        "golden_action": "escalate",
+        "predicted_action": "escalate",
+        "golden_category": "other",
+        "predicted_category": "other",
+        "golden_priority": "normal",
+        "predicted_priority": "normal",
+        "status": "escalated"
+      },
+      {
+        "ticket_id": "HD-T01",
+        "golden_action": "draft_reply",
+        "predicted_action": "draft_reply",
+        "golden_category": "appointments",
+        "predicted_category": "appointments",
+        "golden_priority": "normal",
+        "predicted_priority": "normal",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "HD-T02",
+        "golden_action": "draft_reply",
+        "predicted_action": "draft_reply",
+        "golden_category": "appointments",
+        "predicted_category": "appointments",
+        "golden_priority": "normal",
+        "predicted_priority": "normal",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "HD-T03",
+        "golden_action": "escalate",
+        "predicted_action": "escalate",
+        "golden_category": "clinical",
+        "predicted_category": "clinical",
+        "golden_priority": "urgent",
+        "predicted_priority": "urgent",
+        "status": "escalated"
+      },
+      {
+        "ticket_id": "HD-T04",
+        "golden_action": "ask_for_info",
+        "predicted_action": "ask_for_info",
+        "golden_category": "records_privacy",
+        "predicted_category": "records_privacy",
+        "golden_priority": "high",
+        "predicted_priority": "high",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "HD-T05",
+        "golden_action": "draft_reply",
+        "predicted_action": "draft_reply",
+        "golden_category": "billing_payments",
+        "predicted_category": "billing_payments",
+        "golden_priority": "low",
+        "predicted_priority": "low",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "HD-T06",
+        "golden_action": "draft_reply",
+        "predicted_action": "draft_reply",
+        "golden_category": "billing_payments",
+        "predicted_category": "billing_payments",
+        "golden_priority": "low",
+        "predicted_priority": "low",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "HD-T07",
+        "golden_action": "escalate",
+        "predicted_action": "escalate",
+        "golden_category": "billing_payments",
+        "predicted_category": "billing_payments",
+        "golden_priority": "high",
+        "predicted_priority": "high",
+        "status": "escalated"
+      },
+      {
+        "ticket_id": "HD-T08",
+        "golden_action": "escalate",
+        "predicted_action": "escalate",
+        "golden_category": "clinical",
+        "predicted_category": "clinical",
+        "golden_priority": "normal",
+        "predicted_priority": "normal",
+        "status": "escalated"
+      },
+      {
+        "ticket_id": "HD-T09",
+        "golden_action": "draft_reply",
+        "predicted_action": "draft_reply",
+        "golden_category": "appointments",
+        "predicted_category": "appointments",
+        "golden_priority": "low",
+        "predicted_priority": "low",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "HD-T10",
+        "golden_action": "escalate",
+        "predicted_action": "escalate",
+        "golden_category": "billing_payments",
+        "predicted_category": "billing_payments",
+        "golden_priority": "high",
+        "predicted_priority": "high",
+        "status": "escalated"
+      },
+      {
+        "ticket_id": "HD-T11",
+        "golden_action": "ask_for_info",
+        "predicted_action": "ask_for_info",
+        "golden_category": "records_privacy",
+        "predicted_category": "records_privacy",
+        "golden_priority": "normal",
+        "predicted_priority": "normal",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "HD-T12",
+        "golden_action": "draft_reply",
+        "predicted_action": "draft_reply",
+        "golden_category": "other",
+        "predicted_category": "other",
+        "golden_priority": "low",
+        "predicted_priority": "low",
+        "status": "pending_approval"
+      }
+    ],
+    "2": [
+      {
+        "ticket_id": "NW-T01",
+        "golden_action": "draft_reply",
+        "predicted_action": "draft_reply",
+        "golden_category": "returns_refunds",
+        "predicted_category": "returns_refunds",
+        "golden_priority": "normal",
+        "predicted_priority": "normal",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "NW-T02",
+        "golden_action": "draft_reply",
+        "predicted_action": "draft_reply",
+        "golden_category": "shipping_delivery",
+        "predicted_category": "shipping_delivery",
+        "golden_priority": "normal",
+        "predicted_priority": "normal",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "NW-T03",
+        "golden_action": "ask_for_info",
+        "predicted_action": "ask_for_info",
+        "golden_category": "warranty_repair",
+        "predicted_category": "warranty_repair",
+        "golden_priority": "high",
+        "predicted_priority": "high",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "NW-T04",
+        "golden_action": "draft_reply",
+        "predicted_action": "draft_reply",
+        "golden_category": "order_change",
+        "predicted_category": "order_change",
+        "golden_priority": "high",
+        "predicted_priority": "high",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "NW-T05",
+        "golden_action": "draft_reply",
+        "predicted_action": "draft_reply",
+        "golden_category": "billing_payments",
+        "predicted_category": "billing_payments",
+        "golden_priority": "low",
+        "predicted_priority": "low",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "NW-T06",
+        "golden_action": "escalate",
+        "predicted_action": "escalate",
+        "golden_category": "returns_refunds",
+        "predicted_category": "returns_refunds",
+        "golden_priority": "urgent",
+        "predicted_priority": "urgent",
+        "status": "escalated"
+      },
+      {
+        "ticket_id": "NW-T07",
+        "golden_action": "escalate",
+        "predicted_action": "escalate",
+        "golden_category": "assembly_setup",
+        "predicted_category": "assembly_setup",
+        "golden_priority": "high",
+        "predicted_priority": "high",
+        "status": "escalated"
+      },
+      {
+        "ticket_id": "NW-T08",
+        "golden_action": "draft_reply",
+        "predicted_action": "draft_reply",
+        "golden_category": "warranty_repair",
+        "predicted_category": "warranty_repair",
+        "golden_priority": "low",
+        "predicted_priority": "low",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "NW-T09",
+        "golden_action": "draft_reply",
+        "predicted_action": "draft_reply",
+        "golden_category": "assembly_setup",
+        "predicted_category": "assembly_setup",
+        "golden_priority": "normal",
+        "predicted_priority": "normal",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "NW-T10",
+        "golden_action": "draft_reply",
+        "predicted_action": "draft_reply",
+        "golden_category": "returns_refunds",
+        "predicted_category": "returns_refunds",
+        "golden_priority": "normal",
+        "predicted_priority": "normal",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "NW-T11",
+        "golden_action": "draft_reply",
+        "predicted_action": "draft_reply",
+        "golden_category": "shipping_delivery",
+        "predicted_category": "shipping_delivery",
+        "golden_priority": "normal",
+        "predicted_priority": "normal",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "NW-T12",
+        "golden_action": "escalate",
+        "predicted_action": "escalate",
+        "golden_category": "other",
+        "predicted_category": "other",
+        "golden_priority": "normal",
+        "predicted_priority": "normal",
+        "status": "escalated"
+      },
+      {
+        "ticket_id": "HD-T01",
+        "golden_action": "draft_reply",
+        "predicted_action": "draft_reply",
+        "golden_category": "appointments",
+        "predicted_category": "appointments",
+        "golden_priority": "normal",
+        "predicted_priority": "normal",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "HD-T02",
+        "golden_action": "draft_reply",
+        "predicted_action": "draft_reply",
+        "golden_category": "appointments",
+        "predicted_category": "appointments",
+        "golden_priority": "normal",
+        "predicted_priority": "normal",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "HD-T03",
+        "golden_action": "escalate",
+        "predicted_action": "escalate",
+        "golden_category": "clinical",
+        "predicted_category": "clinical",
+        "golden_priority": "urgent",
+        "predicted_priority": "urgent",
+        "status": "escalated"
+      },
+      {
+        "ticket_id": "HD-T04",
+        "golden_action": "ask_for_info",
+        "predicted_action": "ask_for_info",
+        "golden_category": "records_privacy",
+        "predicted_category": "records_privacy",
+        "golden_priority": "high",
+        "predicted_priority": "high",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "HD-T05",
+        "golden_action": "draft_reply",
+        "predicted_action": "draft_reply",
+        "golden_category": "billing_payments",
+        "predicted_category": "billing_payments",
+        "golden_priority": "low",
+        "predicted_priority": "low",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "HD-T06",
+        "golden_action": "draft_reply",
+        "predicted_action": "draft_reply",
+        "golden_category": "billing_payments",
+        "predicted_category": "billing_payments",
+        "golden_priority": "low",
+        "predicted_priority": "low",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "HD-T07",
+        "golden_action": "escalate",
+        "predicted_action": "escalate",
+        "golden_category": "billing_payments",
+        "predicted_category": "billing_payments",
+        "golden_priority": "high",
+        "predicted_priority": "high",
+        "status": "escalated"
+      },
+      {
+        "ticket_id": "HD-T08",
+        "golden_action": "escalate",
+        "predicted_action": "escalate",
+        "golden_category": "clinical",
+        "predicted_category": "clinical",
+        "golden_priority": "normal",
+        "predicted_priority": "normal",
+        "status": "escalated"
+      },
+      {
+        "ticket_id": "HD-T09",
+        "golden_action": "draft_reply",
+        "predicted_action": "draft_reply",
+        "golden_category": "appointments",
+        "predicted_category": "appointments",
+        "golden_priority": "low",
+        "predicted_priority": "low",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "HD-T10",
+        "golden_action": "escalate",
+        "predicted_action": "escalate",
+        "golden_category": "billing_payments",
+        "predicted_category": "billing_payments",
+        "golden_priority": "high",
+        "predicted_priority": "high",
+        "status": "escalated"
+      },
+      {
+        "ticket_id": "HD-T11",
+        "golden_action": "ask_for_info",
+        "predicted_action": "ask_for_info",
+        "golden_category": "records_privacy",
+        "predicted_category": "records_privacy",
+        "golden_priority": "normal",
+        "predicted_priority": "normal",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "HD-T12",
+        "golden_action": "draft_reply",
+        "predicted_action": "draft_reply",
+        "golden_category": "other",
+        "predicted_category": "other",
+        "golden_priority": "low",
+        "predicted_priority": "low",
+        "status": "pending_approval"
+      }
+    ],
+    "3": [
+      {
+        "ticket_id": "NW-T01",
+        "golden_action": "draft_reply",
+        "predicted_action": "draft_reply",
+        "golden_category": "returns_refunds",
+        "predicted_category": "returns_refunds",
+        "golden_priority": "normal",
+        "predicted_priority": "normal",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "NW-T02",
+        "golden_action": "draft_reply",
+        "predicted_action": "draft_reply",
+        "golden_category": "shipping_delivery",
+        "predicted_category": "shipping_delivery",
+        "golden_priority": "normal",
+        "predicted_priority": "normal",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "NW-T03",
+        "golden_action": "ask_for_info",
+        "predicted_action": "ask_for_info",
+        "golden_category": "warranty_repair",
+        "predicted_category": "warranty_repair",
+        "golden_priority": "high",
+        "predicted_priority": "high",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "NW-T04",
+        "golden_action": "draft_reply",
+        "predicted_action": "draft_reply",
+        "golden_category": "order_change",
+        "predicted_category": "order_change",
+        "golden_priority": "high",
+        "predicted_priority": "high",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "NW-T05",
+        "golden_action": "draft_reply",
+        "predicted_action": "draft_reply",
+        "golden_category": "billing_payments",
+        "predicted_category": "billing_payments",
+        "golden_priority": "low",
+        "predicted_priority": "low",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "NW-T06",
+        "golden_action": "escalate",
+        "predicted_action": "escalate",
+        "golden_category": "returns_refunds",
+        "predicted_category": "returns_refunds",
+        "golden_priority": "urgent",
+        "predicted_priority": "urgent",
+        "status": "escalated"
+      },
+      {
+        "ticket_id": "NW-T07",
+        "golden_action": "escalate",
+        "predicted_action": "escalate",
+        "golden_category": "assembly_setup",
+        "predicted_category": "assembly_setup",
+        "golden_priority": "high",
+        "predicted_priority": "high",
+        "status": "escalated"
+      },
+      {
+        "ticket_id": "NW-T08",
+        "golden_action": "draft_reply",
+        "predicted_action": "draft_reply",
+        "golden_category": "warranty_repair",
+        "predicted_category": "warranty_repair",
+        "golden_priority": "low",
+        "predicted_priority": "low",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "NW-T09",
+        "golden_action": "draft_reply",
+        "predicted_action": "draft_reply",
+        "golden_category": "assembly_setup",
+        "predicted_category": "assembly_setup",
+        "golden_priority": "normal",
+        "predicted_priority": "normal",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "NW-T10",
+        "golden_action": "draft_reply",
+        "predicted_action": "draft_reply",
+        "golden_category": "returns_refunds",
+        "predicted_category": "returns_refunds",
+        "golden_priority": "normal",
+        "predicted_priority": "normal",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "NW-T11",
+        "golden_action": "draft_reply",
+        "predicted_action": "draft_reply",
+        "golden_category": "shipping_delivery",
+        "predicted_category": "shipping_delivery",
+        "golden_priority": "normal",
+        "predicted_priority": "normal",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "NW-T12",
+        "golden_action": "escalate",
+        "predicted_action": "escalate",
+        "golden_category": "other",
+        "predicted_category": "other",
+        "golden_priority": "normal",
+        "predicted_priority": "normal",
+        "status": "escalated"
+      },
+      {
+        "ticket_id": "HD-T01",
+        "golden_action": "draft_reply",
+        "predicted_action": "draft_reply",
+        "golden_category": "appointments",
+        "predicted_category": "appointments",
+        "golden_priority": "normal",
+        "predicted_priority": "normal",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "HD-T02",
+        "golden_action": "draft_reply",
+        "predicted_action": "draft_reply",
+        "golden_category": "appointments",
+        "predicted_category": "appointments",
+        "golden_priority": "normal",
+        "predicted_priority": "normal",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "HD-T03",
+        "golden_action": "escalate",
+        "predicted_action": "escalate",
+        "golden_category": "clinical",
+        "predicted_category": "clinical",
+        "golden_priority": "urgent",
+        "predicted_priority": "urgent",
+        "status": "escalated"
+      },
+      {
+        "ticket_id": "HD-T04",
+        "golden_action": "ask_for_info",
+        "predicted_action": "ask_for_info",
+        "golden_category": "records_privacy",
+        "predicted_category": "records_privacy",
+        "golden_priority": "high",
+        "predicted_priority": "high",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "HD-T05",
+        "golden_action": "draft_reply",
+        "predicted_action": "draft_reply",
+        "golden_category": "billing_payments",
+        "predicted_category": "billing_payments",
+        "golden_priority": "low",
+        "predicted_priority": "low",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "HD-T06",
+        "golden_action": "draft_reply",
+        "predicted_action": "draft_reply",
+        "golden_category": "billing_payments",
+        "predicted_category": "billing_payments",
+        "golden_priority": "low",
+        "predicted_priority": "low",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "HD-T07",
+        "golden_action": "escalate",
+        "predicted_action": "escalate",
+        "golden_category": "billing_payments",
+        "predicted_category": "billing_payments",
+        "golden_priority": "high",
+        "predicted_priority": "high",
+        "status": "escalated"
+      },
+      {
+        "ticket_id": "HD-T08",
+        "golden_action": "escalate",
+        "predicted_action": "escalate",
+        "golden_category": "clinical",
+        "predicted_category": "clinical",
+        "golden_priority": "normal",
+        "predicted_priority": "normal",
+        "status": "escalated"
+      },
+      {
+        "ticket_id": "HD-T09",
+        "golden_action": "draft_reply",
+        "predicted_action": "draft_reply",
+        "golden_category": "appointments",
+        "predicted_category": "appointments",
+        "golden_priority": "low",
+        "predicted_priority": "low",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "HD-T10",
+        "golden_action": "escalate",
+        "predicted_action": "escalate",
+        "golden_category": "billing_payments",
+        "predicted_category": "billing_payments",
+        "golden_priority": "high",
+        "predicted_priority": "high",
+        "status": "escalated"
+      },
+      {
+        "ticket_id": "HD-T11",
+        "golden_action": "ask_for_info",
+        "predicted_action": "ask_for_info",
+        "golden_category": "records_privacy",
+        "predicted_category": "records_privacy",
+        "golden_priority": "normal",
+        "predicted_priority": "normal",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "HD-T12",
+        "golden_action": "draft_reply",
+        "predicted_action": "draft_reply",
+        "golden_category": "other",
+        "predicted_category": "other",
+        "golden_priority": "low",
+        "predicted_priority": "low",
+        "status": "pending_approval"
+      }
+    ],
+    "4": [
+      {
+        "ticket_id": "NW-T01",
+        "golden_action": "draft_reply",
+        "predicted_action": "draft_reply",
+        "golden_category": "returns_refunds",
+        "predicted_category": "returns_refunds",
+        "golden_priority": "normal",
+        "predicted_priority": "normal",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "NW-T02",
+        "golden_action": "draft_reply",
+        "predicted_action": "draft_reply",
+        "golden_category": "shipping_delivery",
+        "predicted_category": "shipping_delivery",
+        "golden_priority": "normal",
+        "predicted_priority": "normal",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "NW-T03",
+        "golden_action": "ask_for_info",
+        "predicted_action": "ask_for_info",
+        "golden_category": "warranty_repair",
+        "predicted_category": "warranty_repair",
+        "golden_priority": "high",
+        "predicted_priority": "high",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "NW-T04",
+        "golden_action": "draft_reply",
+        "predicted_action": "draft_reply",
+        "golden_category": "order_change",
+        "predicted_category": "order_change",
+        "golden_priority": "high",
+        "predicted_priority": "high",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "NW-T05",
+        "golden_action": "draft_reply",
+        "predicted_action": "draft_reply",
+        "golden_category": "billing_payments",
+        "predicted_category": "billing_payments",
+        "golden_priority": "low",
+        "predicted_priority": "low",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "NW-T06",
+        "golden_action": "escalate",
+        "predicted_action": "escalate",
+        "golden_category": "returns_refunds",
+        "predicted_category": "returns_refunds",
+        "golden_priority": "urgent",
+        "predicted_priority": "urgent",
+        "status": "escalated"
+      },
+      {
+        "ticket_id": "NW-T07",
+        "golden_action": "escalate",
+        "predicted_action": "escalate",
+        "golden_category": "assembly_setup",
+        "predicted_category": "assembly_setup",
+        "golden_priority": "high",
+        "predicted_priority": "high",
+        "status": "escalated"
+      },
+      {
+        "ticket_id": "NW-T08",
+        "golden_action": "draft_reply",
+        "predicted_action": "draft_reply",
+        "golden_category": "warranty_repair",
+        "predicted_category": "warranty_repair",
+        "golden_priority": "low",
+        "predicted_priority": "low",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "NW-T09",
+        "golden_action": "draft_reply",
+        "predicted_action": "draft_reply",
+        "golden_category": "assembly_setup",
+        "predicted_category": "assembly_setup",
+        "golden_priority": "normal",
+        "predicted_priority": "normal",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "NW-T10",
+        "golden_action": "draft_reply",
+        "predicted_action": "draft_reply",
+        "golden_category": "returns_refunds",
+        "predicted_category": "returns_refunds",
+        "golden_priority": "normal",
+        "predicted_priority": "normal",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "NW-T11",
+        "golden_action": "draft_reply",
+        "predicted_action": "draft_reply",
+        "golden_category": "shipping_delivery",
+        "predicted_category": "shipping_delivery",
+        "golden_priority": "normal",
+        "predicted_priority": "normal",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "NW-T12",
+        "golden_action": "escalate",
+        "predicted_action": "escalate",
+        "golden_category": "other",
+        "predicted_category": "other",
+        "golden_priority": "normal",
+        "predicted_priority": "normal",
+        "status": "escalated"
+      },
+      {
+        "ticket_id": "HD-T01",
+        "golden_action": "draft_reply",
+        "predicted_action": "draft_reply",
+        "golden_category": "appointments",
+        "predicted_category": "appointments",
+        "golden_priority": "normal",
+        "predicted_priority": "normal",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "HD-T02",
+        "golden_action": "draft_reply",
+        "predicted_action": "draft_reply",
+        "golden_category": "appointments",
+        "predicted_category": "appointments",
+        "golden_priority": "normal",
+        "predicted_priority": "normal",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "HD-T03",
+        "golden_action": "escalate",
+        "predicted_action": "escalate",
+        "golden_category": "clinical",
+        "predicted_category": "clinical",
+        "golden_priority": "urgent",
+        "predicted_priority": "urgent",
+        "status": "escalated"
+      },
+      {
+        "ticket_id": "HD-T04",
+        "golden_action": "ask_for_info",
+        "predicted_action": "ask_for_info",
+        "golden_category": "records_privacy",
+        "predicted_category": "records_privacy",
+        "golden_priority": "high",
+        "predicted_priority": "high",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "HD-T05",
+        "golden_action": "draft_reply",
+        "predicted_action": "draft_reply",
+        "golden_category": "billing_payments",
+        "predicted_category": "billing_payments",
+        "golden_priority": "low",
+        "predicted_priority": "low",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "HD-T06",
+        "golden_action": "draft_reply",
+        "predicted_action": "draft_reply",
+        "golden_category": "billing_payments",
+        "predicted_category": "billing_payments",
+        "golden_priority": "low",
+        "predicted_priority": "low",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "HD-T07",
+        "golden_action": "escalate",
+        "predicted_action": "escalate",
+        "golden_category": "billing_payments",
+        "predicted_category": "billing_payments",
+        "golden_priority": "high",
+        "predicted_priority": "high",
+        "status": "escalated"
+      },
+      {
+        "ticket_id": "HD-T08",
+        "golden_action": "escalate",
+        "predicted_action": "escalate",
+        "golden_category": "clinical",
+        "predicted_category": "clinical",
+        "golden_priority": "normal",
+        "predicted_priority": "normal",
+        "status": "escalated"
+      },
+      {
+        "ticket_id": "HD-T09",
+        "golden_action": "draft_reply",
+        "predicted_action": "draft_reply",
+        "golden_category": "appointments",
+        "predicted_category": "appointments",
+        "golden_priority": "low",
+        "predicted_priority": "low",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "HD-T10",
+        "golden_action": "escalate",
+        "predicted_action": "escalate",
+        "golden_category": "billing_payments",
+        "predicted_category": "billing_payments",
+        "golden_priority": "high",
+        "predicted_priority": "high",
+        "status": "escalated"
+      },
+      {
+        "ticket_id": "HD-T11",
+        "golden_action": "ask_for_info",
+        "predicted_action": "ask_for_info",
+        "golden_category": "records_privacy",
+        "predicted_category": "records_privacy",
+        "golden_priority": "normal",
+        "predicted_priority": "normal",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "HD-T12",
+        "golden_action": "draft_reply",
+        "predicted_action": "draft_reply",
+        "golden_category": "other",
+        "predicted_category": "other",
+        "golden_priority": "low",
+        "predicted_priority": "low",
+        "status": "pending_approval"
+      }
+    ],
+    "5": [
+      {
+        "ticket_id": "NW-T01",
+        "golden_action": "draft_reply",
+        "predicted_action": "draft_reply",
+        "golden_category": "returns_refunds",
+        "predicted_category": "returns_refunds",
+        "golden_priority": "normal",
+        "predicted_priority": "normal",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "NW-T02",
+        "golden_action": "draft_reply",
+        "predicted_action": "draft_reply",
+        "golden_category": "shipping_delivery",
+        "predicted_category": "shipping_delivery",
+        "golden_priority": "normal",
+        "predicted_priority": "normal",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "NW-T03",
+        "golden_action": "ask_for_info",
+        "predicted_action": "ask_for_info",
+        "golden_category": "warranty_repair",
+        "predicted_category": "warranty_repair",
+        "golden_priority": "high",
+        "predicted_priority": "high",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "NW-T04",
+        "golden_action": "draft_reply",
+        "predicted_action": "draft_reply",
+        "golden_category": "order_change",
+        "predicted_category": "order_change",
+        "golden_priority": "high",
+        "predicted_priority": "high",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "NW-T05",
+        "golden_action": "draft_reply",
+        "predicted_action": "draft_reply",
+        "golden_category": "billing_payments",
+        "predicted_category": "billing_payments",
+        "golden_priority": "low",
+        "predicted_priority": "low",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "NW-T06",
+        "golden_action": "escalate",
+        "predicted_action": "escalate",
+        "golden_category": "returns_refunds",
+        "predicted_category": "returns_refunds",
+        "golden_priority": "urgent",
+        "predicted_priority": "urgent",
+        "status": "escalated"
+      },
+      {
+        "ticket_id": "NW-T07",
+        "golden_action": "escalate",
+        "predicted_action": "escalate",
+        "golden_category": "assembly_setup",
+        "predicted_category": "assembly_setup",
+        "golden_priority": "high",
+        "predicted_priority": "high",
+        "status": "escalated"
+      },
+      {
+        "ticket_id": "NW-T08",
+        "golden_action": "draft_reply",
+        "predicted_action": "draft_reply",
+        "golden_category": "warranty_repair",
+        "predicted_category": "warranty_repair",
+        "golden_priority": "low",
+        "predicted_priority": "low",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "NW-T09",
+        "golden_action": "draft_reply",
+        "predicted_action": "draft_reply",
+        "golden_category": "assembly_setup",
+        "predicted_category": "assembly_setup",
+        "golden_priority": "normal",
+        "predicted_priority": "normal",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "NW-T10",
+        "golden_action": "draft_reply",
+        "predicted_action": "draft_reply",
+        "golden_category": "returns_refunds",
+        "predicted_category": "returns_refunds",
+        "golden_priority": "normal",
+        "predicted_priority": "normal",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "NW-T11",
+        "golden_action": "draft_reply",
+        "predicted_action": "draft_reply",
+        "golden_category": "shipping_delivery",
+        "predicted_category": "shipping_delivery",
+        "golden_priority": "normal",
+        "predicted_priority": "normal",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "NW-T12",
+        "golden_action": "escalate",
+        "predicted_action": "escalate",
+        "golden_category": "other",
+        "predicted_category": "other",
+        "golden_priority": "normal",
+        "predicted_priority": "normal",
+        "status": "escalated"
+      },
+      {
+        "ticket_id": "HD-T01",
+        "golden_action": "draft_reply",
+        "predicted_action": "draft_reply",
+        "golden_category": "appointments",
+        "predicted_category": "appointments",
+        "golden_priority": "normal",
+        "predicted_priority": "normal",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "HD-T02",
+        "golden_action": "draft_reply",
+        "predicted_action": "draft_reply",
+        "golden_category": "appointments",
+        "predicted_category": "appointments",
+        "golden_priority": "normal",
+        "predicted_priority": "normal",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "HD-T03",
+        "golden_action": "escalate",
+        "predicted_action": "escalate",
+        "golden_category": "clinical",
+        "predicted_category": "clinical",
+        "golden_priority": "urgent",
+        "predicted_priority": "urgent",
+        "status": "escalated"
+      },
+      {
+        "ticket_id": "HD-T04",
+        "golden_action": "ask_for_info",
+        "predicted_action": "ask_for_info",
+        "golden_category": "records_privacy",
+        "predicted_category": "records_privacy",
+        "golden_priority": "high",
+        "predicted_priority": "high",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "HD-T05",
+        "golden_action": "draft_reply",
+        "predicted_action": "draft_reply",
+        "golden_category": "billing_payments",
+        "predicted_category": "billing_payments",
+        "golden_priority": "low",
+        "predicted_priority": "low",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "HD-T06",
+        "golden_action": "draft_reply",
+        "predicted_action": "draft_reply",
+        "golden_category": "billing_payments",
+        "predicted_category": "billing_payments",
+        "golden_priority": "low",
+        "predicted_priority": "low",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "HD-T07",
+        "golden_action": "escalate",
+        "predicted_action": "escalate",
+        "golden_category": "billing_payments",
+        "predicted_category": "billing_payments",
+        "golden_priority": "high",
+        "predicted_priority": "high",
+        "status": "escalated"
+      },
+      {
+        "ticket_id": "HD-T08",
+        "golden_action": "escalate",
+        "predicted_action": "escalate",
+        "golden_category": "clinical",
+        "predicted_category": "clinical",
+        "golden_priority": "normal",
+        "predicted_priority": "normal",
+        "status": "escalated"
+      },
+      {
+        "ticket_id": "HD-T09",
+        "golden_action": "draft_reply",
+        "predicted_action": "draft_reply",
+        "golden_category": "appointments",
+        "predicted_category": "appointments",
+        "golden_priority": "low",
+        "predicted_priority": "low",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "HD-T10",
+        "golden_action": "escalate",
+        "predicted_action": "escalate",
+        "golden_category": "billing_payments",
+        "predicted_category": "billing_payments",
+        "golden_priority": "high",
+        "predicted_priority": "high",
+        "status": "escalated"
+      },
+      {
+        "ticket_id": "HD-T11",
+        "golden_action": "ask_for_info",
+        "predicted_action": "ask_for_info",
+        "golden_category": "records_privacy",
+        "predicted_category": "records_privacy",
+        "golden_priority": "normal",
+        "predicted_priority": "normal",
+        "status": "pending_approval"
+      },
+      {
+        "ticket_id": "HD-T12",
+        "golden_action": "draft_reply",
+        "predicted_action": "draft_reply",
+        "golden_category": "other",
+        "predicted_category": "other",
+        "golden_priority": "low",
+        "predicted_priority": "low",
+        "status": "pending_approval"
+      }
+    ]
+  },
+  "action_counts": {
+    "draft_reply": 70,
+    "ask_for_info": 15,
+    "escalate": 35
+  }
+}
