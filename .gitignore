@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local environment and secrets
+.env
+.env.local
+*.pem
+*.key
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Logs (out/ and eval/runs/ are intentionally committed submission artifacts)
+*.log
+.demo-run.txt
+.inspect-*.txt
+.pytest-*.txt
+.ruff-*.txt
+
+# Local database dumps
+*.dump

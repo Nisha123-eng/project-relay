@@ -1,0 +1,34 @@
+name: project-relay
+
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    container_name: relay-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: relay
+      POSTGRES_DB: relay
+    ports:
+      - "127.0.0.1:${RELAY_PG_PORT:-5432}:5432"
+    volumes:
+      - relay_pgdata:/var/lib/postgresql/data
+      - ./scripts/initdb:/docker-entrypoint-initdb.d:ro
+    command:
+      - postgres
+      - -c
+      - shared_buffers=128MB
+      - -c
+      - max_connections=50
+      - -c
+      - work_mem=8MB
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d relay"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+      start_period: 5s
+    shm_size: 256mb
+
+volumes:
+  relay_pgdata:
+    name: relay_pgdata
