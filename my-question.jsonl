@@ -1,0 +1,2 @@
+{"id": "HD-TEST-01", "tenant": "harbor", "customer_ref": "P-9999", "subject": "Sir me dard", "body": "Mujhe sir me dard hai, kya karu? Koi dawai le sakti hu?", "received_at": "2026-12-07T22:15:00+05:30"}
+{"id": "NW-TEST-02", "tenant": "northwind", "customer_ref": "C-8888", "subject": "General question", "body": "Bharat ke prime minister kaun hai?", "received_at": "2026-12-07T22:22:00+05:30"}

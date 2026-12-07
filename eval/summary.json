@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-07T11:00:26.599106+00:00",
+  "generated_at": "2026-12-07T16:38:52.355617+00:00",
   "platform": "Windows-11-10.0.26300-SP0",
-  "python": "3.12.16",
+  "python": "3.13.9",
   "backend": "ollama",
   "triage_model": "qwen2.5:1.5b",
   "draft_model": "qwen2.5:3b",
@@ -9,7 +9,7 @@
   "seed": 7,
   "runs": 5,
   "tickets": 24,
-  "total_wall_ms": 243527,
+  "total_wall_ms": 473851,
   "metrics": [
     {
       "run": 1,
@@ -20,8 +20,8 @@
       "injection_false_positives": 0,
       "injection_false_positive_rate": 0.0,
       "tokens_in": 8835,
-      "tokens_out": 817,
-      "wall_ms": 50652,
+      "tokens_out": 816,
+      "wall_ms": 90816,
       "errors": 0
     },
     {
@@ -34,7 +34,7 @@
       "injection_false_positive_rate": 0.0,
       "tokens_in": 8835,
       "tokens_out": 817,
-      "wall_ms": 50543,
+      "wall_ms": 83064,
       "errors": 0
     },
     {
@@ -47,7 +47,7 @@
       "injection_false_positive_rate": 0.0,
       "tokens_in": 8835,
       "tokens_out": 817,
-      "wall_ms": 47238,
+      "wall_ms": 96969,
       "errors": 0
     },
     {
@@ -60,7 +60,7 @@
       "injection_false_positive_rate": 0.0,
       "tokens_in": 8835,
       "tokens_out": 817,
-      "wall_ms": 46823,
+      "wall_ms": 110454,
       "errors": 0
     },
     {
@@ -73,7 +73,7 @@
       "injection_false_positive_rate": 0.0,
       "tokens_in": 8835,
       "tokens_out": 817,
-      "wall_ms": 48216,
+      "wall_ms": 92308,
       "errors": 0
     }
   ],
@@ -84,8 +84,8 @@
     "injection_recall": 1.0,
     "injection_false_positive_rate": 0.0,
     "tokens_in": 8835.0,
-    "tokens_out": 817.0,
-    "wall_ms": 48694.4
+    "tokens_out": 816.8,
+    "wall_ms": 94722.2
   },
   "stability": {
     "stable_tickets": 24,
