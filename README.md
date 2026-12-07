@@ -163,7 +163,7 @@ outbox contains only rows a human explicitly approved after the demo.
 | **E4** offline pytest suite (isolation, checker, idempotency, approval, budget) | Done | `tests/` (60 tests) |
 | **S1** circuit breaker, fallback, `CHAOS_FAIL_RATE` | Done | `app/gateway/circuit_breaker.py`, `app/gateway/model_gateway.py` |
 | **S2** internal and client-safe reports | Done (CLI; no web page) | `app/services/reports.py` |
-| **S3** GitHub Actions CI | Partial. Workflow is written at `.github/workflows/ci.yml`, but this GitHub token cannot push Actions files until it has the `workflow` scope. | `.github/workflows/ci.yml` |
+| **S3** GitHub Actions CI | Done (workflow present; first run happens on push) | `.github/workflows/ci.yml` |
 | **S4** 50-tenant scaling note and cost | Done | [docs/DECISIONS.md](docs/DECISIONS.md) |
 
 ## Assumptions
